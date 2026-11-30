@@ -872,3 +872,53 @@ html{scrollbar-width:thin;scrollbar-color:#2a4272 #0a1428}
   .section-head h2::after{width:120px;transition:none}
   .pair.reveal:not(.in) .p-bad,.pair.reveal:not(.in) .p-good,.pair.reveal:not(.in) .p-link{opacity:1;transform:none}
 }
+
+/* ===== About: designed background (grid + glows + ring + shapes) ===== */
+#about{
+  background-color:#102446;
+  background-image:
+    linear-gradient(rgba(160,190,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,190,255,.07) 1px,transparent 1px),
+    radial-gradient(ellipse 48% 62% at 14% 42%,rgba(60,110,230,.34),transparent 70%),
+    radial-gradient(ellipse 38% 50% at 88% 72%,rgba(212,175,55,.12),transparent 70%),
+    linear-gradient(180deg,#102446,#16315F 50%,#102446);
+  background-size:60px 60px,60px 60px,auto,auto,auto;
+}
+.about-visual{position:relative;max-width:460px;margin-inline:auto;padding:1.6rem 0}
+.about-visual .about-photo{position:relative;z-index:2;max-width:none;margin:0 0 0}
+.av-ring{position:absolute;z-index:0;left:50%;top:50%;width:128%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(245,204,101,.38)}
+.av-ring::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px solid rgba(160,190,255,.12)}
+.av-arc{position:absolute;z-index:1;width:82%;aspect-ratio:1;left:-14%;bottom:-4%;border-radius:50%;background:linear-gradient(145deg,#3b78f0,#0f3a8a 70%);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.av-gold{position:absolute;z-index:1;width:22%;aspect-ratio:1;right:-7%;top:6%;border-radius:50%;background:linear-gradient(135deg,#F5CC65,#c79b2c);box-shadow:0 18px 40px -16px rgba(212,175,55,.7);animation:floatY 7s ease-in-out infinite}
+.av-dot{position:absolute;z-index:3;width:14px;height:14px;left:-4%;top:12%;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 6px rgba(245,204,101,.16),0 0 24px rgba(245,204,101,.6);animation:floatY 6s ease-in-out -2s infinite}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:991.98px){
+  .about-visual{max-width:380px;padding:1.2rem 0 2rem}
+  .av-ring{width:112%}
+  .av-arc{left:-8%;width:76%}
+  .av-gold{right:-3%;width:20%}
+  .av-dot{left:-1%}
+}
+@media(prefers-reduced-motion:reduce){.av-gold,.av-dot{animation:none}}
+
+/* About photo: circle with gold ring */
+.about-visual{max-width:470px;padding:1.4rem}
+.about-visual .about-photo{aspect-ratio:1;border-radius:50%;background:#0c1b36;box-shadow:0 0 0 6px #0c1b36,0 0 0 9px var(--gold2),0 40px 80px -30px rgba(0,0,0,.85)}
+.about-visual .about-photo img{object-position:50% 20%;border-radius:50%;-webkit-mask-image:none;mask-image:none}
+.av-ring{width:126%}
+.av-arc{width:70%;left:-10%;bottom:0}
+.av-gold{width:19%;right:-4%;top:8%}
+.av-dot{left:2%;top:16%}
+@media(max-width:991.98px){
+  .about-visual{max-width:360px;padding:1rem}
+  .av-ring{width:116%}
+  .av-arc{width:68%;left:-6%}
+  .av-gold{right:-2%;width:18%}
+}
+
+/* About: no grid, only soft glows */
+#about{background-image:
+  radial-gradient(ellipse 48% 62% at 14% 42%,rgba(60,110,230,.30),transparent 70%),
+  radial-gradient(ellipse 38% 50% at 88% 72%,rgba(212,175,55,.10),transparent 70%),
+  linear-gradient(180deg,#102446,#16315F 50%,#102446);
+  background-size:auto}
