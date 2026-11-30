@@ -1027,3 +1027,7 @@ html,body{background:#0c1b36!important;background-image:none!important}
 .reviews-grid{align-items:stretch}
 .rv-card{display:flex;flex-direction:column}
 .rv-text{flex:1}
+
+/* review stars */
+.rv-stars{display:flex;gap:.22rem;margin:0 0 .9rem;color:var(--gold2);font-size:1rem}
+.rv-stars .bi-star{color:rgba(245,204,101,.45)}
