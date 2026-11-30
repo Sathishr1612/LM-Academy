@@ -246,10 +246,6 @@
     }
   });
 
-  /* ---------- Scroll progress bar ---------- */
-  var bar = document.createElement('div');
-  bar.id = 'sprog'; bar.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(bar);
 
   /* ---------- Soft parallax (transform only) ---------- */
   var heroBg = document.querySelector('.hero-bg');
@@ -264,8 +260,7 @@
   }
   function frame() {
     ticking = false;
-    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    var y = window.scrollY;
     if (reduce) return;
     if (heroBg && y < window.innerHeight * 1.2) heroBg.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
     if (heroPhoto && y < window.innerHeight * 1.2) heroPhoto.style.transform = 'translate3d(0,' + (y * -0.05).toFixed(1) + 'px,0)';
