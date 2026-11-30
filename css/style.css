@@ -1129,3 +1129,14 @@ html,body{background:#0c1b36!important;background-image:none!important}
 .rv-text[lang="ta"]{line-height:1.85}
 @media(max-width:991.98px){.reviews-grid{column-count:2}}
 @media(max-width:640px){.reviews-grid{column-count:1}}
+
+/* ===== About photo: shapes stay inside their column, text always on top ===== */
+#about .row>.col-lg-7{position:relative;z-index:3}
+#about .row>.col-lg-5{position:relative;z-index:1}
+.about-visual{max-width:440px;padding:2rem}
+.av-ring{width:100%!important}
+.av-arc{width:62%!important;left:2%!important;bottom:2%!important}
+.av-gold{width:17%!important;right:2%!important;top:7%!important}
+.av-dot{left:4%!important;top:14%!important}
+.about-visual .about-photo{box-shadow:0 0 0 5px #0c1b36,0 0 0 8px var(--gold2),0 30px 60px -28px rgba(0,0,0,.85)}
+@media(max-width:991.98px){.about-visual{max-width:380px;padding:1.6rem}}
