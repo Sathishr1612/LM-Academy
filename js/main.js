@@ -69,6 +69,42 @@
     });
   });
 
+  /* ---------- Title split: plain text from the left, gold text from the right ---------- */
+  function splitTitle(h) {
+    if (h.getAttribute('data-split')) return;
+    h.setAttribute('data-split', '1');
+    Array.prototype.slice.call(h.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var t = n.textContent.trim();
+        if (!t) return;
+        var s = document.createElement('span');
+        s.className = 'tw tw-l'; s.textContent = t;
+        h.replaceChild(s, n);
+        h.insertBefore(document.createTextNode(' '), s.nextSibling);
+      } else if (n.nodeType === 1) { n.classList.add('tw', 'tw-r'); }
+    });
+  }
+  document.querySelectorAll('.section h2, .final-cta h2, .fb-head h3').forEach(splitTitle);
+
+  /* ---------- Cards converge from both sides ---------- */
+  function converge(container, kids) {
+    var list = kids || Array.prototype.filter.call(container.children, function (c) { return c.classList.contains('reveal'); });
+    var n = list.length;
+    list.forEach(function (c, i) {
+      c.classList.remove('fx-left', 'fx-right');
+      if (n === 2) c.classList.add(i === 0 ? 'fx-left' : 'fx-right');
+      else if (i < (n - 1) / 2) c.classList.add('fx-left');
+      else if (i > (n - 1) / 2) c.classList.add('fx-right');
+    });
+  }
+  document.querySelectorAll('#root .row.mt-4, #concepts .row.g-4, #audience .row, .how-row, .pay-grid, .method-grid').forEach(function (c) { converge(c); });
+  var whyCols = document.querySelectorAll('.why-grid > [class*="col-"]');
+  whyCols.forEach(function (col, i) {
+    col.classList.add('reveal');
+    col.style.setProperty('--rd', ((i % 3) * 0.1).toFixed(2) + 's');
+    col.classList.add(i % 3 === 0 ? 'fx-left' : (i % 3 === 2 ? 'fx-right' : 'fx-up'));
+  });
+
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
