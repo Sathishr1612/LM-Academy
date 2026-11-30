@@ -1122,3 +1122,10 @@ html,body{background:#0c1b36!important;background-image:none!important}
 @media(max-width:374.98px){.hm-exp b{font-size:1.45rem}.hm-exp li{font-size:.74rem}.hero .row{--bs-gutter-y:1.8rem}}
 .foot-addr .fa-row{display:flex;gap:.7rem;align-items:flex-start;color:#c4c9d1}
 .foot-addr .fa-row i{color:var(--gold2);margin-top:.2rem}
+
+/* reviews masonry: balanced columns for 16 cards */
+.reviews-grid{display:block;column-count:3;column-gap:1.4rem}
+.rv-card{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 1.4rem;display:flex;flex-direction:column;width:100%}
+.rv-text[lang="ta"]{line-height:1.85}
+@media(max-width:991.98px){.reviews-grid{column-count:2}}
+@media(max-width:640px){.reviews-grid{column-count:1}}
