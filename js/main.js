@@ -28,7 +28,7 @@
 
   /* close mobile menu after choosing a link */
   var menu = document.getElementById('navMenu');
-  document.querySelectorAll('#navMenu .nav-link').forEach(function (l) {
+  document.querySelectorAll('#navMenu .nav-link:not(.dropdown-toggle)').forEach(function (l) {
     l.addEventListener('click', function () {
       if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
     });
@@ -36,7 +36,7 @@
 
   /* ---------- Active nav link ---------- */
   var links = {};
-  document.querySelectorAll('#navMenu .nav-link').forEach(function (l) { links[l.getAttribute('href').slice(1)] = l; });
+  document.querySelectorAll('#navMenu .nav-link:not(.dropdown-toggle)').forEach(function (l) { links[l.getAttribute('href').slice(1)] = l; });
   var ids = Object.keys(links);
   function setActive() {
     var y = window.scrollY + 140, cur = ids[0], best = -1;
