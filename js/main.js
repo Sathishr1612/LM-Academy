@@ -39,9 +39,13 @@
   document.querySelectorAll('#navMenu .nav-link').forEach(function (l) { links[l.getAttribute('href').slice(1)] = l; });
   var ids = Object.keys(links);
   function setActive() {
-    var y = window.scrollY + 140, cur = ids[0];
-    ids.forEach(function (id) { var s = document.getElementById(id); if (s && s.offsetTop <= y) cur = id; });
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = ids[ids.length - 1];
+    var y = window.scrollY + 140, cur = ids[0], best = -1;
+    ids.forEach(function (id) {
+      var s = document.getElementById(id);
+      var top = s ? s.getBoundingClientRect().top + window.scrollY : -1;
+      if (s && top <= y && top > best) { best = top; cur = id; }
+    });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = 'contact';
     ids.forEach(function (id) {
       links[id].classList.toggle('active', id === cur);
       if (id === cur) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current');
@@ -50,12 +54,27 @@
   setActive();
   window.addEventListener('scroll', setActive, { passive: true });
 
+  /* ---------- Scroll effects: directions + stagger ---------- */
+  function mark(sel, cls) { document.querySelectorAll(sel).forEach(function (n) { n.classList.add(cls); }); }
+  mark('#root .row.align-items-center > .col-lg-6:first-child, #about .row.align-items-center > .col-lg-5, .fb-photo', 'fx-left');
+  mark('#root .row.align-items-center > .col-lg-6:last-child, #about .row.align-items-center > .col-lg-7, .fb-people', 'fx-right');
+  mark('.stages-ui, .method-grid, .compare-panel, .pay-grid, .fb-layout', 'fx-zoom');
+  // stagger siblings that sit in the same row/grid
+  var groups = ['.row', '.how-row', '.pay-steps', '.pay-grid', '.compare-panel', '.why-grid', '.accordion'];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g).forEach(function (box) {
+      var kids = Array.prototype.filter.call(box.children, function (c) { return c.classList.contains('reveal') || c.querySelector('.reveal'); });
+      if (kids.length < 2) return;
+      kids.forEach(function (k, i) { if (!k.hasAttribute('style') || k.style.getPropertyValue('--rd') === '') k.style.setProperty('--rd', (Math.min(i, 6) * 0.09).toFixed(2) + 's'); });
+    });
+  });
+
   /* ---------- Scroll reveal ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0.01, rootMargin: '0px 0px -4% 0px' });
     revealEls.forEach(function (n) { io.observe(n); });
   } else {
     revealEls.forEach(function (n) { n.classList.add('in'); });
@@ -93,6 +112,34 @@
     });
   });
 
+  /* ---------- Copy buttons (payment) ---------- */
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var label = btn.querySelector('span'), icon = btn.querySelector('i');
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      function done() {
+        btn.classList.add('done'); label.textContent = 'Copied \u2713'; icon.className = 'bi bi-check2';
+        setTimeout(function () { btn.classList.remove('done'); label.textContent = 'Copy'; icon.className = 'bi bi-clipboard'; }, 2000);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { label.textContent = 'Press Ctrl+C'; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- Pause heavy animation when hero is off-screen ---------- */
+  var heroEl = document.getElementById('home');
+  if (heroEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { heroEl.classList.toggle('hero-off', !en[0].isIntersecting); }).observe(heroEl);
+  }
+
   /* ---------- Decorative candlestick backgrounds ---------- */
   function candles(svg, count, seed) {
     var W = 1200, H = 600, r = rng(seed), price = 300, step = W / count;
@@ -108,51 +155,73 @@
       el('rect', { x: x - step * 0.22, width: step * 0.44, y: H - Math.max(open, close), height: Math.max(3, Math.abs(close - open)), fill: col, opacity: 0.35 }, g);
     }
   }
-  var hc = document.getElementById('heroCandles'); if (hc) candles(hc, 34, 7);
-  var cc = document.getElementById('ctaCandles'); if (cc) candles(cc, 40, 21);
+  var hc = document.getElementById('heroCandles'); if (hc) candles(hc, 24, 7);
+  var cc = document.getElementById('ctaCandles'); if (cc) candles(cc, 28, 21);
 
-  /* ---------- Golden ROOT tree (abstract) ---------- */
+  /* ---------- Golden ROOT tree: big fruit-bearing crown, strong roots ---------- */
   var tree = document.getElementById('rootTree');
   if (tree) {
-    var r2 = rng(11), cx = 260, base = 300;
+    var r2 = rng(5), cx = 260, base = 372;
     var defs = el('defs', {}, tree);
     var gr = el('linearGradient', { id: 'tg', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
     el('stop', { offset: '0', 'stop-color': '#F5CC65' }, gr);
-    el('stop', { offset: '1', 'stop-color': '#D4AF37' }, gr);
-    var rg = el('radialGradient', { id: 'tglow', cx: '50%', cy: '52%', r: '50%' }, defs);
-    el('stop', { offset: '0', 'stop-color': 'rgba(212,175,55,.22)' }, rg);
-    el('stop', { offset: '1', 'stop-color': 'rgba(212,175,55,0)' }, rg);
-    el('circle', { cx: cx, cy: base, r: 250, fill: 'url(#tglow)' }, tree);
-    // ground line
-    el('line', { x1: 40, x2: 480, y1: base, y2: base, stroke: '#D4AF37', 'stroke-opacity': 0.35, 'stroke-dasharray': '2 6' }, tree);
+    el('stop', { offset: '1', 'stop-color': '#c79b2c' }, gr);
+    var rgd = el('linearGradient', { id: 'rg', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el('stop', { offset: '0', 'stop-color': '#D4AF37' }, rgd);
+    el('stop', { offset: '1', 'stop-color': '#9a6f1d' }, rgd);
+    var cg = el('radialGradient', { id: 'cglow', cx: '50%', cy: '50%', r: '50%' }, defs);
+    el('stop', { offset: '0', 'stop-color': 'rgba(0,200,83,.28)' }, cg);
+    el('stop', { offset: '1', 'stop-color': 'rgba(0,200,83,0)' }, cg);
+    var gg = el('radialGradient', { id: 'gglow', cx: '50%', cy: '50%', r: '50%' }, defs);
+    el('stop', { offset: '0', 'stop-color': 'rgba(212,175,55,.2)' }, gg);
+    el('stop', { offset: '1', 'stop-color': 'rgba(212,175,55,0)' }, gg);
+    el('ellipse', { cx: cx, cy: 190, rx: 250, ry: 190, fill: 'url(#cglow)' }, tree);
+    el('ellipse', { cx: cx, cy: 480, rx: 200, ry: 130, fill: 'url(#gglow)' }, tree);
+    el('line', { x1: 30, x2: 490, y1: base, y2: base, stroke: '#D4AF37', 'stroke-opacity': 0.4, 'stroke-dasharray': '2 6' }, tree);
 
-    var gT = el('g', { fill: 'none', stroke: 'url(#tg)', 'stroke-linecap': 'round' }, tree);
-    var gN = el('g', {}, tree);
+    var gRoot = el('g', { fill: 'none', stroke: 'url(#rg)', 'stroke-linecap': 'round' }, tree);
+    var gTrunk = el('g', { fill: 'none', stroke: 'url(#tg)', 'stroke-linecap': 'round' }, tree);
+    var gLeaf = el('g', { 'class': 'leafg' }, tree);
+    var gFruit = el('g', { 'class': 'fruitg' }, tree);
+    var greens = ['#12924a', '#1fae5a', '#00C853', '#3ddc84', '#7be495', '#0e7a3d'];
+    var fruitCols = ['#F5CC65', '#ffb02e', '#ff8a3d', '#ffd36b'];
 
-    function branch(x, y, ang, len, w, depth, dir, delay) {
-      var x2 = x + Math.sin(ang) * len, y2 = y - Math.cos(ang) * len * dir;
-      var bend = (r2() - 0.5) * len * 0.5;
-      var mx = (x + x2) / 2 + Math.cos(ang) * bend, my = (y + y2) / 2 + Math.sin(ang) * bend * dir;
-      var p = el('path', { d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
-        'stroke-width': w.toFixed(1), 'stroke-opacity': dir > 0 ? 0.95 : 0.7, 'class': 'branch', style: '--bd:' + delay.toFixed(2) + 's' }, gT);
-      var l = Math.ceil(len * 1.25); p.style.setProperty('--len', l);
-      if (depth <= 0) {
-        if (dir > 0) {
-          el('circle', { cx: x2, cy: y2, r: 3.2, fill: r2() > 0.5 ? '#00C853' : '#F5CC65' }, gN).setAttribute('opacity', 0.9);
-        }
-        return;
+    function foliage(x, y, delay, big) {
+      var n = big ? 3 : 2, i;
+      for (i = 0; i < n; i++) {
+        var a = r2() * 360, d = r2() * (big ? 22 : 14);
+        var lx = x + Math.cos(a) * d, ly = y + Math.sin(a) * d * 0.8;
+        var rx = (big ? 14 : 10) + r2() * (big ? 12 : 8);
+        el('ellipse', { cx: lx.toFixed(0), cy: ly.toFixed(0), rx: rx.toFixed(0), ry: (rx * 0.55).toFixed(0),
+          transform: 'rotate(' + Math.round(r2() * 180) + ' ' + lx.toFixed(0) + ' ' + ly.toFixed(0) + ')',
+          fill: greens[Math.floor(r2() * greens.length)], 'fill-opacity': (0.78 + r2() * 0.22).toFixed(2) }, gLeaf);
       }
-      var n = depth > 2 ? 2 : 2 + (r2() > 0.55 ? 1 : 0);
-      for (var i = 0; i < n; i++) {
-        var spread = (i - (n - 1) / 2) * (0.55 + r2() * 0.25) + (r2() - 0.5) * 0.2;
-        branch(x2, y2, ang + spread, len * (0.7 + r2() * 0.08), w * 0.68, depth - 1, dir, delay + 0.28);
+      if (r2() > (big ? 0.25 : 0.55)) {
+        var fx = x + (r2() - 0.5) * 22, fy = y + 4 + r2() * 12, fr = 4.5 + r2() * 2.6;
+        el('circle', { cx: fx.toFixed(0), cy: fy.toFixed(0), r: fr.toFixed(1), fill: fruitCols[Math.floor(r2() * fruitCols.length)] }, gFruit);
       }
     }
-    branch(cx, base, 0, 78, 12, 5, 1, 0);          // crown
-    branch(cx, base, 0.0, 74, 12, 5, -1, 0.1);     // roots (mirrored below)
-    // extra side roots
-    branch(cx, base + 6, -0.9, 60, 6, 3, -1, 0.5);
-    branch(cx, base + 6, 0.9, 60, 6, 3, -1, 0.5);
+
+    function branch(x, y, ang, len, w, depth, dir, delay, group, crown) {
+      var x2 = x + Math.sin(ang) * len, y2 = y - Math.cos(ang) * len * dir;
+      var bend = (r2() - 0.5) * len * 0.45;
+      var mx = (x + x2) / 2 + Math.cos(ang) * bend, my = (y + y2) / 2 + Math.sin(ang) * bend * dir;
+      var p = el('path', { d: 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
+        'stroke-width': Math.max(1.2, w).toFixed(1), 'class': 'branch', style: '--bd:' + delay.toFixed(2) + 's' }, group);
+      p.style.setProperty('--len', Math.ceil(len * 1.3));
+      if (crown && depth <= 3) foliage(x2, y2, 0, depth <= 1);
+      if (depth <= 0) return;
+      var n = crown ? (depth > 3 ? 2 : 3) : (depth > 2 ? 2 : 3);
+      for (var i = 0; i < n; i++) {
+        var spread = (i - (n - 1) / 2) * ((crown ? 0.72 : 0.55) + r2() * 0.22) + (r2() - 0.5) * 0.18;
+        branch(x2, y2, ang + spread, len * (0.72 + r2() * 0.07), w * 0.68, depth - 1, dir, delay + 0.26, group, crown);
+      }
+    }
+    // roots first (below), then the big crown
+    branch(cx, base, 0.0, 58, 12, 4, -1, 0.0, gRoot, false);
+    branch(cx, base + 4, -0.95, 50, 7, 3, -1, 0.35, gRoot, false);
+    branch(cx, base + 4, 0.95, 50, 7, 3, -1, 0.35, gRoot, false);
+    branch(cx, base, 0.0, 112, 17, 5, 1, 0.0, gTrunk, true);
   }
 
   /* ---------- Mini illustrative charts ---------- */
@@ -176,4 +245,34 @@
       el('path', { d: d, fill: 'none', stroke: '#D4AF37', 'stroke-width': 1.6 }, svg);
     }
   });
+
+  /* ---------- Scroll progress bar ---------- */
+  var bar = document.createElement('div');
+  bar.id = 'sprog'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  /* ---------- Soft parallax (transform only) ---------- */
+  var heroBg = document.querySelector('.hero-bg');
+  var heroPhoto = document.querySelector('.hero-photo');
+  var aboutImg = document.querySelector('.about-photo img');
+  var treeSvg = document.querySelector('.tree-wrap svg');
+  var ticking = false;
+  function offsetIn(el, speed) {
+    var r = el.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom < -100 || r.top > vh + 100) return null;
+    return ((r.top + r.height / 2) - vh / 2) * speed;
+  }
+  function frame() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0).toFixed(4) + ')';
+    if (reduce) return;
+    if (heroBg && y < window.innerHeight * 1.2) heroBg.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
+    if (heroPhoto && y < window.innerHeight * 1.2) heroPhoto.style.transform = 'translate3d(0,' + (y * -0.05).toFixed(1) + 'px,0)';
+    var a = aboutImg && offsetIn(aboutImg, -0.06); if (a !== null && a !== false && aboutImg) aboutImg.style.transform = 'translate3d(0,' + a.toFixed(1) + 'px,0) scale(1.06)';
+    var t = treeSvg && offsetIn(treeSvg, -0.05); if (t !== null && t !== false && treeSvg) treeSvg.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  window.addEventListener('resize', frame);
+  frame();
 })();
