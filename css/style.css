@@ -922,3 +922,108 @@ html{scrollbar-width:thin;scrollbar-color:#2a4272 #0a1428}
   radial-gradient(ellipse 38% 50% at 88% 72%,rgba(212,175,55,.10),transparent 70%),
   linear-gradient(180deg,#102446,#16315F 50%,#102446);
   background-size:auto}
+
+/* =====================================================
+   v3: customer revisions
+   ===================================================== */
+
+/* header: bigger logo, 9 menu links */
+:root{--nav-h:96px}
+.brand-logo{width:80px;height:80px}
+.lm-nav .nav-link{font-size:.95rem;padding:.5rem .5rem}
+.lm-nav .nav-link::after{left:.5rem;right:.5rem}
+@media(min-width:1400px){.lm-nav .nav-link{font-size:1rem;padding:.5rem .72rem}.lm-nav .nav-link::after{left:.72rem;right:.72rem}}
+@media(min-width:1200px) and (max-width:1399.98px){.brand-tag{display:none!important}}
+@media(min-width:1200px){.lm-nav.scrolled .brand-logo{width:60px;height:60px}.lm-nav.scrolled{min-height:78px}}
+@media(max-width:1199.98px){:root{--nav-h:88px}.brand-logo{width:72px;height:72px}.navbar-brand .brand-name{font-size:1.15rem}}
+@media(max-width:575.98px){:root{--nav-h:84px}.brand-logo{width:68px;height:68px}.navbar-brand .brand-name{font-size:1.08rem}}
+
+/* hero: brand name above photo, mentor details below */
+.hero-visual{aspect-ratio:auto!important;max-width:470px;display:flex;flex-direction:column;gap:0}
+.hero-visual::before{inset:12% 0 0}
+.hero-brand{position:relative;z-index:3;margin:0 0 1.3rem;text-align:center;font:700 clamp(1.55rem,2.6vw,2.15rem)/1.12 var(--f-serif);letter-spacing:.03em;text-transform:uppercase;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.hero-brand span{display:block}
+.hero-brand span:last-child{background:linear-gradient(100deg,#c79b2c,#F5CC65 50%,#e0b84a);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.12em}
+.hero-frame{position:relative;aspect-ratio:4/4.5;z-index:2}
+.hero-frame .hero-photo{width:100%;height:100%;object-position:50% 20%}
+.hero-mentor{position:relative;z-index:3;margin-top:1.1rem;padding:1rem 1.2rem 1.1rem;background:rgba(8,16,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(245,204,101,.28);border-left:3px solid var(--gold)}
+.hero-mentor .hc-role{display:block;font:600 .68rem var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:.25rem}
+.hero-mentor strong{display:block;font:700 1.35rem/1.2 var(--f-serif);color:#fff;letter-spacing:.01em}
+.hero-mentor .hm-deg{display:block;margin-top:.3rem;font-size:.9rem;color:#c4cbd8;line-height:1.5}
+.hm-exp{list-style:none;margin:.8rem 0 0;padding:.8rem 0 0;border-top:1px solid rgba(245,204,101,.2);display:flex;flex-wrap:wrap;gap:.5rem 1.4rem}
+.hm-exp li{font:500 .85rem/1.3 var(--f-ui);color:#e6e9ef}
+.hm-exp b{font:700 1.25rem var(--f-serif);color:var(--gold2);margin-right:.3rem}
+@media(max-width:991.98px){
+  .hero-visual{max-width:100%}
+  .hero-brand{font-size:1.55rem;margin-bottom:1rem}
+  .hero-frame{aspect-ratio:4/3.5}
+  .hero-visual .corner{display:none}
+  .hero-mentor{padding:.85rem 1rem}
+  .hero-mentor strong{font-size:1.2rem}
+}
+@media(max-width:374.98px){.hero-brand{font-size:1.3rem}.hm-exp{gap:.4rem 1rem}}
+
+/* tree: taller drawing so roots match the crown */
+.tree-wrap{max-width:500px}
+
+/* signature terms: two image cards */
+.concepts-row{max-width:980px;margin-inline:auto}
+.concept-card .concept-img{margin:-.4rem -.4rem 1.4rem;overflow:hidden;background:#fff;border:1px solid rgba(245,204,101,.25)}
+.concept-card .concept-img img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+
+/* team: About Mentor + Founder */
+.f-stats{list-style:none;margin:.9rem 0 0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.f-stats li{display:flex;align-items:baseline;gap:.7rem;color:#dfe4ee;font-size:1rem}
+.f-stats b{font:700 1.7rem/1 var(--f-serif);color:var(--gold2);min-width:2.2rem}
+.fb-person .f-sub{margin:0 0 .5rem;color:var(--gold2);font:600 .9rem var(--f-ui);letter-spacing:.04em}
+
+/* reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:start}
+.rv-card{position:relative;padding:1.7rem 1.6rem 1.5rem;border:1px solid var(--line2);background:linear-gradient(170deg,rgba(24,52,100,.5),rgba(10,24,48,.6));box-shadow:0 24px 50px -30px rgba(0,0,0,.65)}
+.rv-card::before{content:"\201C";position:absolute;top:.2rem;right:1.2rem;font:700 4.5rem/1 var(--f-serif);color:rgba(245,204,101,.22)}
+.rv-text{margin:0 0 1.3rem;color:#dfe4ee;font-size:.98rem;line-height:1.7}
+.rv-by{display:flex;align-items:center;gap:.8rem;padding-top:1rem;border-top:1px solid var(--line2)}
+.rv-av{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0a0a0a;font:700 .95rem var(--f-ui)}
+.rv-name{display:block;font:600 1rem var(--f-ui);color:#fff}
+.rv-place{display:block;font-size:.84rem;color:var(--gold2)}
+.rv-more{display:none}
+.reviews-grid.open .rv-more{display:block}
+.rv-toggle{margin:2.2rem auto 0;display:flex}
+@media(max-width:991.98px){.reviews-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.reviews-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv-card{transition:none}}
+
+/* header: no wrapping with 9 links */
+.nav-call,.lm-nav .btn-gold.btn-sm{white-space:nowrap}
+.nav-call span{display:none!important}
+@media(min-width:1600px){.nav-call span{display:inline!important}}
+@media(min-width:1200px) and (max-width:1279.98px){
+  .lm-nav .nav-link{font-size:.88rem;padding:.5rem .36rem}
+  .lm-nav .nav-link::after{left:.36rem;right:.36rem}
+  .nav-call{display:none!important}
+  .brand-logo{width:64px;height:64px}
+  .navbar-brand .brand-name{font-size:1rem;letter-spacing:.08em}
+  .lm-nav .btn-gold.btn-sm{font-size:.9rem;padding:.55rem .9rem}
+}
+@media(min-width:1200px) and (max-width:1239.98px){.lm-nav .btn-gold.btn-sm{display:none!important}}
+.rv-card::before{top:.4rem;right:1rem;font-size:3rem;color:rgba(245,204,101,.16)}
+.rv-text{padding-right:1.2rem}
+
+/* ===== one smooth page background: no bands, no hard section edges ===== */
+body{background:linear-gradient(180deg,#0b1a33 0%,#0d1f3d 35%,#0f2548 65%,#0c1b36 100%) fixed;background-color:#0c1b36}
+.section,.section-alt,#about,#method,#problem{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+.section-alt{position:relative}
+.section-alt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(40,80,160,0) 0%,rgba(40,80,160,.20) 22%,rgba(40,80,160,.20) 78%,rgba(40,80,160,0) 100%)}
+.section{isolation:isolate}
+.section::after{content:"";position:absolute;left:50%;top:0;width:min(900px,90%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(245,204,101,.14),transparent);pointer-events:none}
+#about::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 60% at 16% 45%,rgba(60,110,230,.22),transparent 70%),radial-gradient(ellipse 36% 48% at 86% 70%,rgba(212,175,55,.08),transparent 70%)}
+.hero::after{background:linear-gradient(180deg,rgba(11,26,51,0),#0b1a33 95%)!important}
+.final-cta{border-top:0!important}
+.lm-nav.scrolled{box-shadow:none!important}
+
+/* fix: solid base colour, no fixed gradient (it banded while scrolling) */
+html,body{background:#0c1b36!important;background-image:none!important}
+.hero::after{background:linear-gradient(180deg,rgba(12,27,54,0),#0c1b36 95%)!important}
+.reviews-grid{align-items:stretch}
+.rv-card{display:flex;flex-direction:column}
+.rv-text{flex:1}

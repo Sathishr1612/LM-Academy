@@ -212,7 +212,7 @@
     el('stop', { offset: '0', 'stop-color': 'rgba(212,175,55,.2)' }, gg);
     el('stop', { offset: '1', 'stop-color': 'rgba(212,175,55,0)' }, gg);
     el('ellipse', { cx: cx, cy: 190, rx: 250, ry: 190, fill: 'url(#cglow)' }, tree);
-    el('ellipse', { cx: cx, cy: 480, rx: 200, ry: 130, fill: 'url(#gglow)' }, tree);
+    el('ellipse', { cx: cx, cy: 560, rx: 250, ry: 220, fill: 'url(#gglow)' }, tree);
     el('line', { x1: 30, x2: 490, y1: base, y2: base, stroke: '#D4AF37', 'stroke-opacity': 0.4, 'stroke-dasharray': '2 6' }, tree);
 
     var gRoot = el('g', { fill: 'none', stroke: 'url(#rg)', 'stroke-linecap': 'round' }, tree);
@@ -254,9 +254,9 @@
       }
     }
     // roots first (below), then the big crown
-    branch(cx, base, 0.0, 58, 12, 4, -1, 0.0, gRoot, false);
-    branch(cx, base + 4, -0.95, 50, 7, 3, -1, 0.35, gRoot, false);
-    branch(cx, base + 4, 0.95, 50, 7, 3, -1, 0.35, gRoot, false);
+    branch(cx, base, 0.0, 112, 17, 5, -1, 0.0, gRoot, false);
+    branch(cx, base + 4, -0.95, 100, 11, 4, -1, 0.35, gRoot, false);
+    branch(cx, base + 4, 0.95, 100, 11, 4, -1, 0.35, gRoot, false);
     branch(cx, base, 0.0, 112, 17, 5, 1, 0.0, gTrunk, true);
   }
 
@@ -306,4 +306,15 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   window.addEventListener('resize', frame);
   frame();
+
+  /* ---------- Reviews: show more / fewer ---------- */
+  var rvBtn = document.getElementById('rvToggle'), rvGrid = document.getElementById('reviewsGrid');
+  if (rvBtn && rvGrid) {
+    rvBtn.addEventListener('click', function () {
+      var open = rvGrid.classList.toggle('open');
+      rvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      rvBtn.firstChild.nodeValue = open ? 'Show fewer reviews ' : 'Show more reviews ';
+      rvBtn.querySelector('i').className = open ? 'bi bi-chevron-up ms-2' : 'bi bi-chevron-down ms-2';
+    });
+  }
 })();
