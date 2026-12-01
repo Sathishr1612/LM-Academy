@@ -1183,3 +1183,5 @@ html,body{background:#0c1b36!important;background-image:none!important}
   .hero-frame .hm-exp b{font-size:1.35rem}
 }
 @media(max-width:374.98px){.hero-frame{aspect-ratio:4/5.8}.hero-frame .hm-exp li{font-size:.72rem}.hero-frame .hero-mentor strong{font-size:1.05rem}}
+/* small labels: a touch larger on phones */
+@media(max-width:991.98px){.hc-role,.hero-mentor .hc-role{font-size:.72rem}.pay-list dt,.f-role,.sp-kicker{font-size:.74rem}}
