@@ -1140,3 +1140,17 @@ html,body{background:#0c1b36!important;background-image:none!important}
 .av-dot{left:4%!important;top:14%!important}
 .about-visual .about-photo{box-shadow:0 0 0 5px #0c1b36,0 0 0 8px var(--gold2),0 30px 60px -28px rgba(0,0,0,.85)}
 @media(max-width:991.98px){.about-visual{max-width:380px;padding:1.6rem}}
+
+/* ===== hero: big Tamil headline + disclaimer card ===== */
+.hero-tamil-xl{position:relative;z-index:3;margin:0 0 2.2rem;text-align:center;font:700 clamp(1.7rem,4.3vw,3.7rem)/1.4 var(--f-ta);color:var(--gold2);letter-spacing:.01em;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.hero-tamil-xl::after{content:"";display:block;width:clamp(90px,12vw,170px);height:2px;margin:.9rem auto 0;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.hero-disclaimer{display:flex;gap:1rem;align-items:flex-start;margin-top:2rem;max-width:34rem;padding:1.2rem 1.4rem;border:1px solid rgba(245,204,101,.45);border-left:4px solid var(--gold2);background:linear-gradient(100deg,rgba(212,175,55,.14),rgba(10,24,48,.55) 70%)}
+.hero-disclaimer>i{flex:none;margin-top:.15rem;font-size:1.35rem;color:var(--gold2)}
+.hero-disclaimer p{margin:0 0 .35rem;font:500 .95rem/1.55 var(--f-ui);color:#e9edf5}
+.hero-disclaimer p:last-child{margin-bottom:0}
+.hero-disclaimer strong{color:var(--gold2);font-weight:700;letter-spacing:.02em}
+@media(max-width:991.98px){.hero-tamil-xl{margin-bottom:1.6rem;font-size:clamp(1.55rem,6vw,2.2rem)}.hero-disclaimer{max-width:none;margin-top:1.6rem;padding:1.1rem 1.2rem}}
+@media(max-width:374.98px){.hero-tamil-xl{font-size:1.4rem}.hero-disclaimer p{font-size:.88rem}}
+.hero-tamil-xl{font-size:clamp(1.7rem,3.3vw,3.2rem);text-wrap:balance}
+@media(max-width:991.98px){.hero-tamil-xl{font-size:clamp(1.55rem,6vw,2.2rem)}}
+@media(max-width:374.98px){.hero-tamil-xl{font-size:1.4rem}}
